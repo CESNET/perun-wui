@@ -10,6 +10,7 @@ import com.google.gwt.event.dom.client.KeyUpEvent;
 import com.google.gwt.event.dom.client.KeyUpHandler;
 import com.google.gwt.event.logical.shared.ValueChangeEvent;
 import com.google.gwt.event.logical.shared.ValueChangeHandler;
+import com.google.gwt.http.client.UrlBuilder;
 import com.google.gwt.json.client.JSONArray;
 import com.google.gwt.json.client.JSONObject;
 import com.google.gwt.json.client.JSONString;
@@ -248,7 +249,11 @@ public class ErrorReporter {
 			text += "Request: " + ex.getRequestURL() + "\n";
 		}
 		if (postObject != null) text += "Post data: " + postObject.toString() + "\n";
-		text += "Application state: " + Window.Location.createUrlBuilder().buildString() + "\n\n";
+		UrlBuilder urlBuilder = Window.Location.createUrlBuilder();
+		if (Window.Location.getParameterMap().containsKey("token")) {
+		  urlBuilder.setParameter("token", "XXXX");
+		}
+		text += "Application state: " + urlBuilder.buildString() + "\n\n";
 		text += "Authz: " + PerunSession.getInstance().getRolesString() + "\n\n";
 
 		if (unknownUser) {
@@ -314,7 +319,8 @@ public class ErrorReporter {
 		if (object == null) return;
 
 		for (String key : object.keySet()) {
-			if (key.equals("oldPassword") || key.equals("newPassword") || key.equals("password")) {
+			if (key.equals("oldPassword") || key.equals("newPassword") || key.equals("password") ||
+                    key.equals("token")) {
 				object.put(key, new JSONString(""));
 			} else {
 				JSONObject obj = object.get(key).isObject();
