@@ -1,5 +1,17 @@
 Upgrade notes
 
+## [6.5.0](https://gitlab.ics.muni.cz/perun/perun-idm/perun-wui/compare/v6.4.1...v6.5.0) (2026-11-30)
+
+
+### Features
+
+* do not send `token` param in bug reports ([329f279](https://gitlab.ics.muni.cz/perun/perun-idm/perun-wui/commit/329f2798f9fcb1dd55ccb81b59b7d89af780742c))
+
+
+### Bug Fixes
+
+* **consolidator:** confirmation dialog when consolidating via token ([82fa987](https://gitlab.ics.muni.cz/perun/perun-idm/perun-wui/commit/82fa987645e74a2e62b37c7d3a8c4784e9f735d5))
+
 ## [6.4.1](https://gitlab.ics.muni.cz/perun/perun-idm/perun-wui/compare/v6.4.0...v6.4.1) (2026-11-26)
 
 
